@@ -1,14 +1,14 @@
-# 绘制面板
+# Drawing Panels
 
-面板显示在右侧“拓展”栏，需要 `ui.panel`。
+Panels are displayed in the "Extensions" column on the right side and require `ui.panel`.
 
-## 1. 增加能力
+## 1. Add Capabilities
 
 ```toml
 capabilities = ["ui.notify", "ui.panel", "ui.menu"]
 ```
 
-## 2. 声明面板
+## 2. Declare a Panel
 
 ```lua
 nota.ui.register_panel({
@@ -24,11 +24,11 @@ nota.ui.register_panel({
 })
 ```
 
-`render` 是一个函数，不是固定表格。宿主每次读取面板内容都会重新调用它。
+`render` is a function, not a fixed table. The host calls it again every time it reads the panel content.
 
-## 3. 添加按钮
+## 3. Add Buttons
 
-先注册命令，再在面板中使用按钮块：
+First register a command, then use a button block in the panel:
 
 ```lua
 nota.command.register("hello.refresh", function()
@@ -49,19 +49,19 @@ nota.ui.register_panel({
 })
 ```
 
-## 4. 实时面板
+## 4. Live Panels
 
-加上：
+Add:
 
 ```lua
 live = true
 ```
 
-宿主会每秒请求一次 `render`。只适合内存中的轻量计算；不要在实时面板里启动进程或请求网络。
+The host will request `render` once per second. This is only suitable for lightweight in-memory computation; do not start processes or make network requests in a live panel.
 
-## 5. 面板状态
+## 5. Panel State
 
-把状态保存在模块变量中：
+Store state in module variables:
 
 ```lua
 local count = 0
@@ -72,11 +72,11 @@ nota.command.register("hello.increment", function()
 end)
 ```
 
-`render` 读取 `count`，命令修改它，然后主动刷新面板。
+`render` reads `count`, the command modifies it, and then actively refreshes the panel.
 
-## 6. 调试原则
+## 6. Debugging Principles
 
-- `render` 每次都应返回**当前**状态
-- 不在 `render` 中做昂贵操作
-- 命令修改状态后主动调用 `nota.ui.refresh(panel_id)`
-- 面板 id 在同一个拓展内不能重复
+- `render` should return the **current** state every time
+- Do not perform expensive operations in `render`
+- After a command modifies state, actively call `nota.ui.refresh(panel_id)`
+- Panel ids must not be duplicated within the same extension

@@ -1,42 +1,42 @@
-# 设置与外观
+# Settings and Appearance
 
-使用 `Ctrl+,` 打开偏好设置。改动即时生效，右上角关闭按钮或 `Esc` 可退出。
+Use `Ctrl+,` to open preferences. Changes take effect immediately; exit with the close button in the upper-right corner or `Esc`.
 
-## 界面风格与文档主题
+## Interface Style and Document Theme
 
-Nota 有两条独立的外观轴：
+Nota has two independent appearance axes:
 
-- **界面风格**：菜单、侧栏、按钮、间距、图标与界面字体
-- **文档主题**：正文页面、标题、代码块与正文排版
+- **Interface style**: menus, sidebar, buttons, spacing, icons, and interface font
+- **Document theme**: body pages, headings, code blocks, and body typography
 
-切换界面风格不会自动改变文档主题。
+Switching the interface style does not automatically change the document theme.
 
-## 浅色与深色
+## Light and Dark
 
-明暗模式可以：
+Light/dark mode can:
 
-- 跟随系统
-- 固定浅色
-- 固定深色
+- Follow the system
+- Always light
+- Always dark
 
-文档主题也可单独指定深色模式下使用的另一套主题。
+The document theme can also separately specify a different theme to use in dark mode.
 
-## 字体大小与缩放
+## Font Size and Zoom
 
-- **字体大小**只改变界面文字大小
-- **界面缩放**同时改变文字、图标和间距
+- **Font size** changes only the interface text size
+- **Interface zoom** changes text, icons, and spacing at the same time
 
-## 拼写检查
+## Spell Check
 
-Nota 不随应用分发 Hunspell 词典。可在 **设置 → 编辑器 → 拼写检查** 中：
+Nota does not distribute Hunspell dictionaries with the application. In **Settings → Editor → Spell Check**, you can:
 
-- 使用系统已安装词典
-- 导入包含 `.aff` 与 `.dic` 的 ZIP 包
-- 打开词典目录，手动放入两个词典文件
+- Use dictionaries already installed on the system
+- Import a ZIP package containing `.aff` and `.dic`
+- Open the dictionary directory and manually place the two dictionary files
 
-可同时选择多种语言，并维护自己的用户词典。
+You can select multiple languages at the same time and maintain your own user dictionary.
 
-## 恢复默认
+## Restore Defaults
 
-“通用”页提供恢复出厂设置。执行前请阅读页面上的范围说明；插件设置文件和上传密钥不会
-被一并清除。
+The "General" page provides a factory reset. Before performing it, please read the scope description on the page; plugin settings files and upload keys will not
+be cleared along with it.

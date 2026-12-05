@@ -1,43 +1,43 @@
-# 测试与发布
+# Testing and Publishing
 
-## 1. 界面主题测试矩阵
+## 1. UI Theme Test Matrix
 
-至少检查：
+At minimum, check:
 
-- 浅色
-- 深色
-- 菜单打开与悬停
-- 侧栏、标签栏、状态栏
-- 设置对话框
-- 输入框焦点
-- 禁用按钮
-- 长文件树与滚动条
+- Light mode
+- Dark mode
+- Menu open and hover
+- Sidebar, tab bar, status bar
+- Settings dialog
+- Input focus
+- Disabled buttons
+- Long file tree and scrollbars
 
-## 2. 文档主题测试矩阵
+## 2. Documentation Theme Test Matrix
 
-至少检查：
+At minimum, check:
 
-- 标题六级
-- 粗体、斜体、删除线
-- 引用、列表、任务列表
-- 表格
-- 行内代码与代码块
-- 公式
-- 图表
-- 图片与视频
-- 打印和 HTML 导出
+- Six heading levels
+- Bold, italic, strikethrough
+- Blockquotes, lists, task lists
+- Tables
+- Inline code and code blocks
+- Formulas
+- Diagrams
+- Images and videos
+- Print and HTML export
 
-## 3. 字体检查
+## 3. Font Checks
 
-- 字体在原尺寸下清晰
-- 中文和西文都能显示
-- 粗体不是错误合成
-- 缺失字体时有合理后备
-- 字体许可证随主题分发
+- Fonts are clear at their original size
+- Both Chinese and Western text can be displayed
+- Bold is not incorrectly synthesized
+- Reasonable fallbacks exist when fonts are missing
+- Font licenses are distributed with the theme
 
-## 4. 发布结构
+## 4. Publishing Structure
 
-推荐一个主题包包含：
+A recommended theme package contains:
 
 ```text
 theme-name/
@@ -47,26 +47,26 @@ theme-name/
 └── assets/
 ```
 
-README 应说明：
+The README should explain:
 
-- 对应 Nota 版本
-- 安装到哪个目录
-- CSS 最终文件名
-- 字体和图标来源
-- 已知限制
+- The corresponding Nota version
+- Which directory to install into
+- The final CSS filename
+- Sources of fonts and icons
+- Known limitations
 
-## 5. 官方主题
+## 5. Official Themes
 
-官方主题提交到 [Nota-themes](https://github.com/Nota-MD/Nota-themes)。
+Official themes are submitted to [Nota-themes](https://github.com/Nota-MD/Nota-themes).
 
-第三方主题可以独立发布，但不要要求主程序加入该主题的专用代码。
+Third-party themes can be published independently, but do not require the main program to include dedicated code for that theme.
 
-## 6. 发布前最后检查
+## 6. Final Checks Before Publishing
 
-- 资源相对路径完整
-- 没有目录穿越
-- 没有未授权素材
-- 浅色和深色都能读
-- 所有控件焦点可见
-- 至少一套真实文档完成目检
-- 安装与卸载步骤可复现
+- Asset relative paths are complete
+- No directory traversal
+- No unauthorized assets
+- Both light and dark modes are readable
+- Focus is visible on all controls
+- Visual inspection has been completed with at least one set of real documents
+- Installation and uninstallation steps are reproducible

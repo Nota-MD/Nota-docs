@@ -1,15 +1,15 @@
-# 用户文档
+# User Documentation
 
-这组文档覆盖安装、日常写作、工作区、设置、拓展和主题。内容保持简短，详细状态以
-主仓库的功能矩阵为准。
+This set of documents covers installation, everyday writing, workspaces, settings, extensions, and themes. The content is kept brief; for detailed status, refer to
+the feature matrix in the main repository.
 
-建议阅读顺序：
+Suggested reading order:
 
-1. [安装 Nota](install.md)
-2. [第一次写作](writing.md)
-3. [工作区、标签页与大纲](workspace.md)
-4. [设置与外观](settings.md)
-5. [安装拓展](extensions.md)
-6. [安装主题](themes.md)
+1. [Installing Nota](install.md)
+2. [First Writing Session](writing.md)
+3. [Workspaces, Tabs, and Outline](workspace.md)
+4. [Settings and Appearance](settings.md)
+5. [Installing Extensions](extensions.md)
+6. [Installing Themes](themes.md)
 
-遇到问题时，请先确认版本号，再附上操作系统、操作步骤、错误提示和复现文件。
+When you encounter a problem, first confirm the version number, then include the operating system, steps to reproduce, error message, and the file that reproduces the issue.

@@ -1,43 +1,43 @@
-# 安装拓展
+# Installing Extensions
 
-Nota 安装包不预装拓展。官方拓展维护在
-[Nota-plugins](https://github.com/Nota-MD/Nota-plugins)。
+The Nota installer does not come with extensions preinstalled. Official extensions are maintained in
+[Nota-plugins](https://github.com/Nota-MD/Nota-plugins).
 
-## 安装
+## Installation
 
-1. 打开 **设置 → 拓展**
-2. 选择 **从文件安装…**
-3. 选择 `.nota-plugin` 包
-4. 重启 Nota（插件在启动时加载）
+1. Open **Settings → Extensions**
+2. Select **Install from File…**
+3. Select the `.nota-plugin` package
+4. Restart Nota (plugins are loaded at startup)
 
-安装后可启用、停用、导出或卸载拓展。
+After installation, you can enable, disable, export, or uninstall extensions.
 
-## 官方拓展
+## Official Extensions
 
-- **AI 助手**：使用你配置的 OpenAI 兼容接口
-- **Git**：状态、差异、提交与历史
-- **Slidev**：预览 Markdown 幻灯片
-- **写作统计**：本轮速度、长期记录与分享图
+- **AI Assistant**: Uses the OpenAI-compatible API you configure
+- **Git**: Status, diffs, commits, and history
+- **Slidev**: Preview Markdown slides
+- **Writing Statistics**: Current session speed, long-term records, and shareable images
 
-## 权限
+## Permissions
 
-每个拓展在 `plugin.toml` 中声明能力。未声明 `network.http` 的拓展无法联网；未声明
-`document.write` 的拓展无法修改正文。
+Each extension declares its capabilities in `plugin.toml`. Extensions that do not declare `network.http` cannot access the network; extensions that do not declare
+`document.write` cannot modify the document body.
 
-安装第三方拓展前，请检查：
+Before installing a third-party extension, check:
 
-- 包来自哪里
-- 申请了哪些能力
-- 是否带有可信签名
+- Where the package comes from
+- Which capabilities it requests
+- Whether it has a trusted signature
 
-签名只证明包在签名后没有被修改，不等于作者一定可信。
+A signature only proves that the package has not been modified since it was signed; it does not mean the author is necessarily trustworthy.
 
-## 数据位置
+## Data Locations
 
-拓展自己的设置与数据分别位于：
+An extension's own settings and data are located at:
 
-- Linux：`~/.config/nota/plugin-settings/`、`~/.local/share/nota/plugin-data/`
-- Windows：`%APPDATA%\nota\plugin-settings\`、`%APPDATA%\nota\plugin-data\`
-- macOS：`~/Library/Application Support/nota/plugin-settings/`、`~/Library/Application Support/nota/plugin-data/`
+- Linux: `~/.config/nota/plugin-settings/`, `~/.local/share/nota/plugin-data/`
+- Windows: `%APPDATA%\nota\plugin-settings\`, `%APPDATA%\nota\plugin-data\`
+- macOS: `~/Library/Application Support/nota/plugin-settings/`, `~/Library/Application Support/nota/plugin-data/`
 
-卸载拓展时，它自己的设置文件默认保留。
+When an extension is uninstalled, its own settings files are retained by default.

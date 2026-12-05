@@ -1,47 +1,47 @@
-# 第一次写作
+# Writing for the First Time
 
-## 新建文档
+## Creating a New Document
 
-从 **文件 → 新建** 创建文档，输入内容后使用 `Ctrl+S` 保存。
+Create a document from **File → New**, enter your content, and save it with `Ctrl+S`.
 
-Nota 在输入 Markdown 标记时直接显示排版结果。例如输入 `# 标题`，该行会立即成为标题；
-保存到磁盘的内容仍然是 `# 标题`。
+Nota displays the formatted result directly as you type Markdown markup. For example, when you type `# Title`, that line immediately becomes a heading;
+the content saved to disk is still `# Title`.
 
-## 常用标记
+## Common Markup
 
 ```markdown
-# 一级标题
-## 二级标题
+# Level 1 Heading
+## Level 2 Heading
 
-**粗体**
-*斜体*
-`行内代码`
+**Bold**
+*Italic*
+`Inline Code`
 
-- 项目
-- 项目
+- Item
+- Item
 
-> 引用
+> Quote
 ```
 
-## 源码模式
+## Source Mode
 
-使用 `Alt+1`、`Alt+2` 或 `Ctrl+/` 切换所见即所得、源码和分屏模式。
+Use `Alt+1`, `Alt+2`, or `Ctrl+/` to switch between WYSIWYG, source, and split modes.
 
-源码模式适合检查原始 Markdown、处理表格空格或排查扩展语法。
+Source mode is suitable for checking raw Markdown, handling table spaces, or troubleshooting extended syntax.
 
-## 查找与替换
+## Find and Replace
 
-- `Ctrl+F`：查找
-- `Ctrl+H`：查找并替换
+- `Ctrl+F`: Find
+- `Ctrl+H`: Find and Replace
 
-查找高亮不会写入文档，也不会进入撤销记录。
+Find highlights are not written to the document and do not enter the undo history.
 
-## 自动保存
+## Auto Save
 
-自动保存默认关闭。可以在 **设置 → 文件** 中：
+Auto save is off by default. In **Settings → Files**, you can:
 
-- 开启切换文件时自动保存
-- 设置定时自动保存间隔
-- 恢复未保存草稿
+- Enable auto save when switching files
+- Set the interval for timed auto save
+- Recover unsaved drafts
 
-无论是否开启自动保存，关闭含未保存改动的窗口时仍会先询问。
+Regardless of whether auto save is enabled, you will still be asked first when closing a window with unsaved changes.

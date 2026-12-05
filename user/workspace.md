@@ -1,34 +1,34 @@
-# 工作区、标签页与大纲
+# Workspace, Tabs, and Outline
 
-## 打开工作区
+## Opening a Workspace
 
-从 **文件 → 打开文件夹** 选择一个目录。左侧“文件”页会显示支持的 Markdown 和文本文件。
+Choose a directory from **File → Open Folder**. The "Files" page on the left will display supported Markdown and text files.
 
-Nota 只读取你明确打开的工作区，不会扫描整个主目录。
+Nota only reads workspaces you explicitly open; it does not scan your entire home directory.
 
-## 标签页
+## Tabs
 
-打开多个文件会形成标签页。标签上的圆点表示尚未保存。
+Opening multiple files creates tabs. A dot on a tab indicates that it has not been saved yet.
 
-常用操作：
+Common operations:
 
-- `Ctrl+S`：保存当前文档
-- `Ctrl+Shift+S`：另存为
-- `Ctrl+W`：关闭当前标签页
-- 标签页右键：在新窗口中打开、重命名、移动或关闭
+- `Ctrl+S`: Save the current document
+- `Ctrl+Shift+S`: Save As
+- `Ctrl+W`: Close the current tab
+- Right-click a tab: Open in New Window, Rename, Move, or Close
 
-## 大纲
+## Outline
 
-左侧“大纲”页从当前文档的标题生成目录。点击条目可跳到对应标题。
+The "Outline" page on the left generates a table of contents from the headings in the current document. Click an entry to jump to the corresponding heading.
 
-严格模式开启时，`#标题` 不算标题，必须写成 `# 标题`。
+When strict mode is enabled, `#标题` is not counted as a heading; it must be written as `# 标题`.
 
-## 外部修改
+## External Modifications
 
-工作区中的文件被其他程序修改后，Nota 会显示提示，并允许：
+After a file in the workspace is modified by another program, Nota displays a prompt and allows you to:
 
-- 查看磁盘版本与编辑器版本的差异
-- 使用磁盘版本替换编辑器内容
-- 保留编辑器内容
+- View the differences between the disk version and the editor version
+- Replace the editor content with the disk version
+- Keep the editor content
 
-替换前会先询问，未保存内容不会静默丢失。
+You will be asked before replacing; unsaved content will not be silently lost.

@@ -129,7 +129,7 @@ local function panel_content(nota)
       local record = records[index]
       items[#items + 1] = {
         title = inspect.display_title(record, T("Untitled")),
-        subtitle = T("%s words · %s characters · revision %s",
+        subtitle = T("%s words | %s characters | revision %s",
           tostring(record.words), tostring(record.chars), tostring(record.revision)),
         badge = tostring(record.revision),
         tone = "muted",

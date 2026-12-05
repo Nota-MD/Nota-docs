@@ -1,10 +1,10 @@
-# 读取文档、保存设置
+# Reading Documents and Saving Settings
 
-这一章加入两个最常用的宿主能力：读取当前文档与保存拓展自己的设置。
+This chapter adds the two most commonly used host capabilities: reading the current document and saving the extension's own settings.
 
-## 1. 读取文档
+## 1. Reading Documents
 
-清单：
+Manifest:
 
 ```toml
 capabilities = [
@@ -14,39 +14,39 @@ capabilities = [
 ]
 ```
 
-读取整篇 Markdown：
+Read the entire Markdown document:
 
 ```lua
 local text = nota.document.get_text()
 ```
 
-读取统计：
+Read statistics:
 
 ```lua
 local stats = nota.document.stats()
 nota.log.info("words=" .. stats.words)
 ```
 
-`document.read` 只允许读取当前打开的文档，不提供任意文件读取。
+`document.read` only allows reading the currently open document and does not provide arbitrary file reading.
 
-## 2. 保存设置
+## 2. Saving Settings
 
 ```lua
 local greeting = nota.settings.get("greeting") or "Hello"
 nota.settings.set("greeting", "Welcome")
 ```
 
-设置文件按拓展 id 隔离：
+Settings files are isolated by extension id:
 
 ```text
 plugin-settings/example.hello.toml
 ```
 
-值只支持文本、数字和布尔值，不支持数组或表。需要结构化数据时自行编码为 JSON 文本。
+Values only support text, numbers, and booleans; arrays and tables are not supported. When structured data is needed, encode it yourself as JSON text.
 
-## 3. 让宿主绘制设置
+## 3. Letting the Host Render Settings
 
-在清单中声明：
+Declare in the manifest:
 
 ```toml
 [[settings]]
@@ -57,9 +57,9 @@ help = "Shown in the hello panel."
 placeholder = "Hello"
 ```
 
-Nota 会把这一项显示在 **设置 → 拓展**。
+Nota will display this item under **Settings → Extensions**.
 
-范围控件示例：
+Range control example:
 
 ```toml
 [[settings]]
@@ -74,21 +74,21 @@ step = 1
 unit = "s"
 ```
 
-## 4. 写入文档的边界
+## 4. Boundaries of Writing to Documents
 
-写入需要 `document.write`。不要在用户没有确认时替换整篇文档。
+Writing requires `document.write`. Do not replace the entire document without the user's confirmation.
 
-更安全的设计：
+A safer design:
 
-1. 在面板中展示将要写入的内容
-2. 用户点击确认
-3. 再调用写入 API
+1. Show the content to be written in the panel
+2. The user clicks confirm
+3. Then call the write API
 
-## 5. 检验隔离
+## 5. Verifying Isolation
 
-完成这一章后，检查：
+After completing this chapter, check:
 
-- 未声明 `network.http` 时 `nota.http == nil`
-- 未声明 `document.write` 时写入函数不存在
-- 设置只出现在自己的文件中
-- 卸载后重新安装同一 id，原设置仍可读取
+- When `network.http` is not declared, `nota.http == nil`
+- When `document.write` is not declared, the write function does not exist
+- Settings only appear in their own file
+- After uninstalling and reinstalling the same id, the original settings can still be read

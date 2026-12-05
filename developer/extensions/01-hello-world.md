@@ -1,8 +1,8 @@
-# 第一个 Hello World
+# First Hello World
 
-## 1. 创建目录
+## 1. Create the directory
 
-在 Nota 用户插件目录中创建：
+Create the following in the Nota user plugin directory:
 
 ```text
 hello/
@@ -10,15 +10,15 @@ hello/
 └── main.lua
 ```
 
-Linux 默认目录是：
+The default directory on Linux is:
 
 ```text
 ~/.local/share/nota/plugins/
 ```
 
-## 2. 编写清单
+## 2. Write the manifest
 
-`plugin.toml`：
+`plugin.toml`:
 
 ```toml
 [plugin]
@@ -34,18 +34,18 @@ entry = "main.lua"
 capabilities = []
 ```
 
-字段含义：
+Field meanings:
 
-| 字段 | 作用 |
+| Field | Purpose |
 |---|---|
-| `id` | 拓展唯一标识，安装、设置和数据目录都使用它 |
-| `api` | 宿主 API 版本；当前为 `2` |
-| `entry` | 入口 Lua 文件 |
-| `capabilities` | 明确申请的能力 |
+| `id` | Unique identifier for the extension; used for installation, settings, and the data directory |
+| `api` | Host API version; currently `2` |
+| `entry` | Entry Lua file |
+| `capabilities` | Explicitly requested capabilities |
 
-## 3. 编写入口
+## 3. Write the entry point
 
-`main.lua`：
+`main.lua`:
 
 ```lua
 local M = {}
@@ -57,8 +57,8 @@ end
 return M
 ```
 
-拓展不能访问全局 `nota`。宿主在 `on_load` 时把当前拓展专属的 API 表传进来，所以应当把它
-保存在模块里：
+Extensions cannot access the global `nota`. The host passes in the API table specific to the current extension at `on_load`, so it should be
+stored in the module:
 
 ```lua
 local M = {}
@@ -69,26 +69,26 @@ function M.on_load(nota)
 end
 ```
 
-## 4. 加载拓展
+## 4. Load the extension
 
-重新启动 Nota。日志默认不显示；开发时可以设置：
+Restart Nota. Logs are not shown by default; during development you can set:
 
 ```sh
 NOTA_DEBUG=1 npm run app
 ```
 
-如果拓展加载失败，**设置 → 拓展** 会显示原因。
+If the extension fails to load, **Settings → Extensions** will show the reason.
 
-## 5. 常见错误
+## 5. Common errors
 
-### `api` 不匹配
+### `api` mismatch
 
-当前宿主提供 `v2.5`，并接受同一大版本内不高于 `v2.5` 的小版本。
+The current host provides `v2.5` and accepts minor versions no higher than `v2.5` within the same major version.
 
-### `entry` 指向不存在
+### `entry` points to a nonexistent file
 
-入口必须位于插件目录内，不能包含 `..` 或绝对路径。
+The entry point must be located inside the plugin directory and must not contain `..` or an absolute path.
 
-### 顶层直接使用 `nota`
+### Using `nota` directly at the top level
 
-`nota` 只在 `on_load(nota)` 中存在。模块顶层执行时还没有这张 API 表。
+`nota` exists only in `on_load(nota)`. When the module top level executes, this API table does not yet exist.

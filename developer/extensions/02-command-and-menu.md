@@ -1,10 +1,10 @@
-# 添加命令与菜单
+# Adding Commands and Menus
 
-命令是拓展可以执行的动作；菜单只是调用命令的入口。
+Commands are actions that an extension can execute; menus are merely entry points for invoking commands.
 
-## 1. 注册命令
+## 1. Registering a Command
 
-修改 `main.lua`：
+Modify `main.lua`:
 
 ```lua
 local M = {}
@@ -24,17 +24,17 @@ end
 return M
 ```
 
-命令名只在**当前拓展内**唯一。前端调用时同时携带拓展 id 和命令名。
+A command name is unique only **within the current extension**. When the frontend invokes it, it carries both the extension id and the command name.
 
-## 2. 将命令放进“插件”菜单
+## 2. Placing a Command in the "Plugins" Menu
 
-菜单需要 `ui.menu` 能力：
+The menu requires the `ui.menu` capability:
 
 ```toml
 capabilities = ["ui.menu"]
 ```
 
-注册菜单：
+Register the menu:
 
 ```lua
 nota.ui.register_menu({
@@ -43,11 +43,11 @@ nota.ui.register_menu({
 })
 ```
 
-重启 Nota 后，**拓展 → 插件 → Run Hello** 会出现。
+After restarting Nota, **Extensions → Plugins → Run Hello** will appear.
 
-## 3. 显示通知
+## 3. Displaying Notifications
 
-通知需要 `ui.notify`：
+Notifications require `ui.notify`:
 
 ```toml
 capabilities = ["ui.menu", "ui.notify"]
@@ -59,11 +59,11 @@ nota.command.register("hello.run", function()
 end)
 ```
 
-`level` 可写 `info`、`success`、`warn` 或 `error`。
+`level` can be `info`, `success`, `warn`, or `error`.
 
-## 4. 接收参数
+## 4. Receiving Arguments
 
-命令回调接收一个 `args` 参数：
+The command callback receives an `args` parameter:
 
 ```lua
 nota.command.register("hello.greet", function(args)
@@ -72,8 +72,8 @@ nota.command.register("hello.greet", function(args)
 end)
 ```
 
-## 5. 为什么菜单立即变灰
+## 5. Why a Menu Item Is Immediately Grayed Out
 
-菜单的 `command` 必须指向**已经注册过的命令**。拼错命令名时，条目可能无法执行。
+A menu's `command` must point to a **command that has already been registered**. If the command name is misspelled, the entry may be unable to execute.
 
-保持 id、命令名和菜单入口一致，并在重启后实际点击验证。
+Keep the id, command name, and menu entry consistent, and verify by actually clicking it after restarting.

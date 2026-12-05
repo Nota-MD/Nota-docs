@@ -1,8 +1,8 @@
-# 提交 Pull Request
+# Submit a Pull Request
 
-## 分支
+## Branch
 
-从最新 `main` 创建聚焦分支：
+Create a focused branch from the latest `main`:
 
 ```sh
 git switch main
@@ -10,33 +10,33 @@ git pull
 git switch -c fix/menu-focus
 ```
 
-## 提交信息
+## Commit Message
 
-提交信息应说明问题和结果，而不是只写“update”。
+The commit message should state the problem and the result, not just write "update".
 
 ```text
-修复侧栏关闭后焦点落回正文
+Fix focus returning to the body after closing the sidebar
 
-关闭侧栏时把焦点交给当前编辑区，避免焦点留在已卸载的按钮上。
+When closing the sidebar, hand focus to the current editing area to avoid focus remaining on an unmounted button.
 ```
 
-## PR 内容
+## PR Content
 
-使用主仓库 PR 模板，逐项填写：
+Use the main repository's PR template and fill in each item:
 
-- 改动目标
-- AI 参与范围
-- 测试环境
-- 实际操作步骤
-- 实际结果
-- 未验证边界
-- 截图、录屏或日志
+- Goal of the change
+- Scope of AI involvement
+- Test environment
+- Actual operation steps
+- Actual results
+- Unverified boundaries
+- Screenshots, screen recordings, or logs
 
-## 合并前
+## Before Merging
 
-- 所有自动检查通过
-- 审查意见已处理
-- 提交者亲自完成主路径和错误路径测试
-- 代码、文档、第三方清单保持同步
+- All automated checks pass
+- Review comments have been addressed
+- The submitter has personally completed testing of the main path and error paths
+- Code, documentation, and third-party lists remain in sync
 
-不要强制推送已进入公共审查的分支。
+Do not force-push a branch that has already entered public review.

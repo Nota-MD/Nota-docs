@@ -1,48 +1,48 @@
-# Nota 文档
+# Nota Documentation
 
-Nota 是一款本地优先、所见即所得，并用 Lua 扩展的 Markdown 编辑器。
+Nota is a local-first, WYSIWYG Markdown editor extended with Lua.
 
-这里是 Nota 的正式用户文档与开发者文档。文档内容与
-[Nota 主仓库](https://github.com/Nota-MD/Nota) 同步维护。
+This is the official user documentation and developer documentation for Nota. The documentation content is maintained in sync with the
+[Nota main repository](https://github.com/Nota-MD/Nota).
 
-当前版本基线：
+Current version baseline:
 
-| 项目 | 版本 |
+| Item | Version |
 |---|---|
-| Nota | 0.18.0 Beta |
-| Lua 扩展 API | v2.5 |
+| Nota | 0.20.0-unstable |
+| Lua extension API | v2.5 |
 
-## 用户文档
+## User Documentation
 
-从 [安装 Nota](user/install.md) 开始，随后阅读：
+Start with [Installing Nota](user/install.md), then read:
 
-- [第一次写作](user/writing.md)
-- [工作区、标签页与大纲](user/workspace.md)
-- [设置与外观](user/settings.md)
-- [安装拓展](user/extensions.md)
-- [安装主题](user/themes.md)
+- [Writing for the First Time](user/writing.md)
+- [Workspaces, Tabs, and Outline](user/workspace.md)
+- [Settings and Appearance](user/settings.md)
+- [Installing Extensions](user/extensions.md)
+- [Installing Themes](user/themes.md)
 
-## 开发者文档
+## Developer Documentation
 
-三条独立路线：
+Three independent tracks:
 
-1. [参与主程序开发](developer/core/README.md)
-2. [编写自己的 Lua 拓展](developer/extensions/README.md)
-3. [编写自己的主题](developer/themes/README.md)
+1. [Contributing to the Main Program](developer/core/README.md)
+2. [Writing Your Own Lua Extensions](developer/extensions/README.md)
+3. [Writing Your Own Themes](developer/themes/README.md)
 
-拓展与主题教程都从最小可运行示例开始，再逐步加入命令、面板、设置、资源和发布流程。
-扩展开发者可直接阅读
-[完整扩展示例 Field Notes](developer/extensions/06-complete-demo.md)，
-示例包含可安装源码、中文翻译、纯 Lua 测试和打包说明。
+The extension and theme tutorials both start with a minimal runnable example, then gradually add commands, panels, settings, resources, and the release process.
+Extension developers can directly read the
+[Complete Extension Example Field Notes](developer/extensions/06-complete-demo.md),
+which includes installable source code, Chinese translations, pure Lua tests, and packaging instructions.
 
-## 官方仓库
+## Official Repositories
 
-| 仓库 | 内容 |
+| Repository | Contents |
 |---|---|
-| [Nota](https://github.com/Nota-MD/Nota) | 主程序与核心文档 |
-| [Nota-plugins](https://github.com/Nota-MD/Nota-plugins) | 官方拓展 |
-| [Nota-themes](https://github.com/Nota-MD/Nota-themes) | 官方主题 |
-| [Nota-public-relations](https://github.com/Nota-MD/Nota-public-relations) | 开发故事与软件哲学 |
-| [nota-md.github.io](https://github.com/Nota-MD/nota-md.github.io) | 项目官网 |
+| [Nota](https://github.com/Nota-MD/Nota) | Main program and core documentation |
+| [Nota-plugins](https://github.com/Nota-MD/Nota-plugins) | Official extensions |
+| [Nota-themes](https://github.com/Nota-MD/Nota-themes) | Official themes |
+| [Nota-public-relations](https://github.com/Nota-MD/Nota-public-relations) | Development stories and software philosophy |
+| [nota-md.github.io](https://github.com/Nota-MD/nota-md.github.io) | Project website |
 
-> 当前文档对应 Nota 0.18.0 Beta。
+> The current documentation corresponds to Nota 0.20.0-unstable.

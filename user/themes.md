@@ -1,31 +1,31 @@
-# 安装主题
+# Installing Themes
 
-官方主题维护在 [Nota-themes](https://github.com/Nota-MD/Nota-themes)。
+Official themes are maintained in [Nota-themes](https://github.com/Nota-MD/Nota-themes).
 
-Nota 把界面主题和文档主题分开：
+Nota separates interface themes and document themes:
 
-- **界面主题**改变应用外壳
-- **文档主题**改变正文页面
+- **Interface themes** change the application shell
+- **Document themes** change the content page
 
-## 界面主题
+## Interface Themes
 
-1. 打开 **设置 → 外观**
-2. 选择 **风格文件夹…**
-3. 将主题目录（包含 `theme.css` 和它引用的资源）放入该目录
-4. 返回 Nota，在“界面风格”中选择主题
+1. Open **Settings → Appearance**
+2. Select **Style Folder…**
+3. Place the theme directory (containing `theme.css` and the resources it references) into that directory
+4. Return to Nota and select the theme under "Interface Style"
 
-主题 CSS 可以引用相对路径中的图片、图标和字体。资源必须与 CSS 保持在允许目录内。
+Theme CSS can reference images, icons, and fonts via relative paths. Resources must remain within the allowed directory alongside the CSS.
 
-## 文档主题
+## Document Themes
 
-1. 打开 **设置 → 文档主题**
-2. 选择 **打开…**
-3. 将主题目录（包含 `theme.css` 和资源）放入主题目录
-4. 从 **主题** 菜单选择
+1. Open **Settings → Document Themes**
+2. Select **Open…**
+3. Place the theme directory (containing `theme.css` and resources) into the themes directory
+4. Select from the **Theme** menu
 
-文档主题只影响编辑区，不会改变侧栏、菜单或按钮。
+Document themes only affect the editing area and do not change the sidebar, menus, or buttons.
 
-## 首选字体缺失
+## Missing Preferred Fonts
 
-主题指定的首选字体不存在时，Nota 会提示。可以将字体安装到系统，或使用主题包随附的
-字体；安装随附字体时请同时保留许可证文件。
+When a preferred font specified by a theme is not present, Nota will prompt you. You can install the font system-wide, or use the
+fonts bundled with the theme package; when installing bundled fonts, please retain the license files as well.

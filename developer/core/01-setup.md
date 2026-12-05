@@ -1,13 +1,13 @@
-# 准备开发环境
+# Preparing the Development Environment
 
-## 依赖
+## Dependencies
 
-- Rust 1.85 或更高版本
+- Rust 1.85 or later
 - Node.js 22
 - npm
-- Linux 还需要 WebKitGTK 4.1、GTK 开发包和构建工具
+- On Linux, WebKitGTK 4.1, GTK development packages, and build tools are also required
 
-## 获取代码
+## Getting the Code
 
 ```sh
 git clone https://github.com/Nota-MD/Nota.git
@@ -16,22 +16,22 @@ cd Nota
 npm install
 ```
 
-两个仓库应当并排放在同一个目录中。开发构建会自动从 `../Nota-plugins/plugins` 加载官方
-拓展；也可以用 `NOTA_PLUGINS_DIR` 指向其他插件目录。
+The two repositories should be placed side by side in the same directory. Development builds automatically load official
+extensions from `../Nota-plugins/plugins`; you can also use `NOTA_PLUGINS_DIR` to point to another plugin directory.
 
-## 启动
+## Starting
 
 ```sh
 npm run app
 ```
 
-只调试前端时可以运行：
+When debugging only the frontend, you can run:
 
 ```sh
 npm run dev
 ```
 
-## 第一次检查
+## First Check
 
 ```sh
 npm run typecheck
@@ -41,5 +41,5 @@ cd src-tauri
 cargo test --lib
 ```
 
-如果平台依赖或 WebKitGTK 安装失败，请查阅主仓库
-[`docs/06-build-run-test.md`](https://github.com/Nota-MD/Nota/blob/main/docs/06-build-run-test.md)。
+If platform dependencies or WebKitGTK installation fails, please refer to the main repository
+[`docs/06-build-run-test.md`](https://github.com/Nota-MD/Nota/blob/main/docs/06-build-run-test.md).

@@ -1,8 +1,8 @@
-# 第一个界面主题
+# First UI Theme
 
-## 1. 准备目录
+## 1. Prepare the directory
 
-打开 Nota 的 **设置 → 外观 → 风格文件夹…**。创建：
+Open Nota's **Settings → Appearance → Style folder…**. Create:
 
 ```text
 ui-styles/
@@ -10,9 +10,9 @@ ui-styles/
     └── theme.css
 ```
 
-目录名就是主题 id：`dusk`。
+The directory name is the theme id: `dusk`.
 
-## 2. 写最小 CSS
+## 2. Write minimal CSS
 
 ```css
 [data-ui-style="dusk"] {
@@ -49,29 +49,29 @@ ui-styles/
 }
 ```
 
-## 3. 选择主题
+## 3. Select the theme
 
-回到 **设置 → 外观**，Nota 会重新读取风格目录。选择 **dusk**。
+Return to **Settings → Appearance**; Nota will re-read the style directory. Select **dusk**.
 
-如果没有出现，请重启 Nota。
+If it does not appear, restart Nota.
 
-## 4. 为什么每个选择器都带 id
+## 4. Why every selector carries the id
 
-界面主题是原样注入的，作用范围就是整个应用。所有规则必须以：
+UI themes are injected as-is, and their scope is the entire application. All rules must begin with:
 
 ```css
 [data-ui-style="dusk"]
 ```
 
-起头，否则会在其他主题下也生效。
+Otherwise they will also take effect under other themes.
 
-## 5. 不要覆盖行为
+## 5. Do not override behavior
 
-主题应改变视觉，不应：
+A theme should change visuals, and should not:
 
-- 隐藏关键操作
-- 改变点击区域到难以使用
-- 让焦点轮廓完全消失
-- 用动画阻塞输入
+- hide key actions
+- change click areas to the point of being hard to use
+- make focus outlines disappear entirely
+- block input with animations
 
-第一版能换底色、文字、边框和强调色就足够。
+For a first version, being able to change the background color, text, borders, and accent color is enough.

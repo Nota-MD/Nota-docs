@@ -1,13 +1,13 @@
-# 主题包规范
+# Theme Package Specification
 
-Nota 有两条独立主题轴：
+Nota has two independent theme axes:
 
-- **界面主题**：菜单、侧栏、按钮、标签、状态栏、图标和界面字体；
-- **文档主题**：正文、代码块、表格、图片、公式、打印与导出。
+- **UI theme**: menus, sidebar, buttons, tabs, status bar, icons, and UI fonts;
+- **Document theme**: body text, code blocks, tables, images, formulas, printing, and export.
 
-两者都不能要求主程序增加主题专用分支。
+Neither may require the main program to add theme-specific branches.
 
-## 推荐目录
+## Recommended Directory Layout
 
 ```text
 themes/
@@ -24,14 +24,14 @@ ui-styles/
     └── fonts/
 ```
 
-只接受主题目录；根目录里的扁平 `<id>.css` 不会被加载。
+Only theme directories are accepted; flat `<id>.css` files in the root directory will not be loaded.
 
-主 CSS 可用 `theme.css`，也可用与目录同名的 `<id>.css`。主题 id 只能包含
-ASCII 字母、数字、`-` 和 `_`，长度 1–64。
+The main CSS may be `theme.css`, or `<id>.css` with the same name as the directory. Theme ids may only contain
+ASCII letters, digits, `-`, and `_`, with a length of 1–64.
 
-## 文档主题
+## Document Themes
 
-正文根兼容 Typora 的 `#write`：
+The body root is compatible with Typora's `#write`:
 
 ```css
 #write {
@@ -41,19 +41,19 @@ ASCII 字母、数字、`-` 和 `_`，长度 1–64。
 }
 ```
 
-宿主会把它映射到编辑区中的 ProseMirror 根，并把裸元素规则限域到
-`.editor-pane`。文档主题不能修改外壳。
+The host maps it to the ProseMirror root in the editor area and scopes bare element rules to
+`.editor-pane`. Document themes cannot modify the shell.
 
-代码块、任务列表和公式等组件结构由 Nota 自己的 DOM 决定。Typora 的
-`pre.md-fences` / `.md-task-list-item` 不能原样假设可用。
+The structure of components such as code blocks, task lists, and formulas is determined by Nota's own DOM. Typora's
+`pre.md-fences` / `.md-task-list-item` cannot be assumed to work as-is.
 
-Nota 已提供 `pre.md-fences`、任务项、块公式和 Mermaid 容器的基础结构映射。
-具体兼容结果与已知差异见主仓库
-[`typora-theme-compatibility.md`](https://github.com/Nota-MD/Nota/blob/main/docs/reference/typora-theme-compatibility.md)。
+Nota already provides basic structural mappings for `pre.md-fences`, task items, block formulas, and Mermaid containers.
+For specific compatibility results and known differences, see the main repository
+[`typora-theme-compatibility.md`](https://github.com/Nota-MD/Nota/blob/main/docs/reference/typora-theme-compatibility.md).
 
-### 选区对比度
+### Selection Contrast
 
-选区颜色可以随主题提供：
+Selection colors can be provided by the theme:
 
 ```css
 #write {
@@ -63,15 +63,15 @@ Nota 已提供 `pre.md-fences`、任务项、块公式和 Mermaid 容器的基�
 }
 ```
 
-Nota 也会接受 `--selection-bg` 与 `--selection-ink`。宿主会按实际页面背景
-计算填充、文字和描边；低于最低对比度时自动从 `--accent` 派生安全色。
-因此主题不必为了个别深浅配色写死黑白，表格范围选择也使用同一套结果。
+Nota also accepts `--selection-bg` and `--selection-ink`. The host computes the fill, text, and outline
+based on the actual page background; when below the minimum contrast, it automatically derives safe colors from `--accent`.
+Therefore, themes do not need to hardcode black and white for individual light or dark color schemes, and table range selection uses the same set of results.
 
-目标值为：选区填充相对页面至少 2.5:1，选中文字至少 4.5:1，描边至少 3:1。
+Target values are: selection fill at least 2.5:1 relative to the page, selected text at least 4.5:1, and outline at least 3:1.
 
-## 界面主题
+## UI Themes
 
-每条组件规则必须带主题 id：
+Every component rule must carry the theme id:
 
 ```css
 [data-ui-style="dusk"] {
@@ -90,21 +90,21 @@ Nota 也会接受 `--selection-bg` 与 `--selection-ink`。宿主会按实际页
 }
 ```
 
-## 资源
+## Assets
 
-- 资源路径相对主 CSS；
-- 只能读取主题包目录内的资源；
-- 图片、SVG 和字体会在注入前内联；
-- 不联网加载字体或样式；
-- 随包字体必须同时附带完整许可证；
-- 图标通过 `--icon-<逻辑名>: url(...)` 声明。
+- Asset paths are relative to the main CSS;
+- Only assets within the theme package directory can be read;
+- Images, SVGs, and fonts are inlined before injection;
+- Fonts or styles are not loaded over the network;
+- Fonts bundled with the package must include the complete license;
+- Icons are declared via `--icon-<logical-name>: url(...)`.
 
-## 发布前
+## Before Release
 
-界面主题至少检查菜单、侧栏、按钮、设置、关于、浅色、深色、键盘焦点和禁用态。
+For UI themes, at minimum check menus, sidebar, buttons, settings, about, light mode, dark mode, keyboard focus, and disabled states.
 
-文档主题至少检查标题、列表、引用、代码块、表格、图片、公式、Mermaid、查找、
-文字选区、表格范围选区、拼写波浪线、打印和导出。
+For document themes, at minimum check headings, lists, blockquotes, code blocks, tables, images, formulas, Mermaid, find,
+text selection, table range selection, spellcheck squiggles, printing, and export.
 
-完整规范见主仓库
-[`theme-package-spec.md`](https://github.com/Nota-MD/Nota/blob/main/docs/reference/theme-package-spec.md)。
+For the complete specification, see the main repository
+[`theme-package-spec.md`](https://github.com/Nota-MD/Nota/blob/main/docs/reference/theme-package-spec.md).

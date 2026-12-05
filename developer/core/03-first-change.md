@@ -1,10 +1,10 @@
-# 完成第一个改动
+# Complete your first change
 
-第一个改动建议从明确的小问题开始，例如修正一条界面文案。
+For your first change, it is recommended to start with a clear, small issue, such as fixing a piece of UI copy.
 
-## 1. 找到界面字符串
+## 1. Find the UI string
 
-界面字符串使用 `t("English source")`。中文译文位于：
+UI strings use `t("English source")`. The Chinese translations are located in:
 
 ```text
 src/i18n/zh-ui.ts
@@ -12,39 +12,39 @@ src/i18n/zh-settings.ts
 src/i18n/zh-runtime.ts
 ```
 
-## 2. 修改原文与译文
+## 2. Modify the source text and the translation
 
-假设把 `Close` 改成更明确的 `Close dialog`：
+Suppose you change `Close` to the clearer `Close dialog`:
 
 ```tsx
 <button aria-label={t("Close dialog")}>…</button>
 ```
 
-同时在中文表更新对应键：
+At the same time, update the corresponding key in the Chinese table:
 
 ```ts
 "Close dialog": "关闭对话框",
 ```
 
-不要只改中文译文而留下旧的英文键；否则这段译文不会生效。
+Do not change only the Chinese translation while leaving the old English key; otherwise this translation will not take effect.
 
-## 3. 更新测试
+## 3. Update the tests
 
-如果测试固定了旧文案，应同步更新。更稳妥的做法是测试行为或键名，而不是重复整段文案。
+If a test hard-codes the old copy, update it accordingly. A more robust approach is to test behavior or key names rather than duplicating the entire copy.
 
-## 4. 手动验证
+## 4. Verify manually
 
-运行 `npm run app`，实际打开包含该文案的界面，确认：
+Run `npm run app`, actually open the UI that contains this copy, and confirm:
 
-- 中文正常显示
-- 英文界面正常显示
-- 关闭、取消和焦点行为没有变化
+- Chinese displays correctly
+- The English UI displays correctly
+- Close, cancel, and focus behavior are unchanged
 
-## 5. 检查差异
+## 5. Check the diff
 
 ```sh
 git diff --check
 git diff
 ```
 
-提交中只应包含这个改动及其必要测试、文档。
+The commit should contain only this change and its necessary tests and documentation.

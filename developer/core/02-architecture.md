@@ -1,41 +1,41 @@
-# 认识代码结构
+# Understanding the Code Structure
 
-## 两个进程边界
+## Two Process Boundaries
 
 ```text
-React 前端
+React frontend
   ↕ Tauri IPC
-Rust 宿主
-  ├─ 文档存储
-  ├─ 设置
-  ├─ 文件监听
-  ├─ Lua 插件宿主
-  └─ 系统集成
+Rust host
+  ├─ Document storage
+  ├─ Settings
+  ├─ File watching
+  ├─ Lua plugin host
+  └─ System integration
 ```
 
-前端不能直接读写任意文件。它通过 `src/bridge/ipc.ts` 调用 Rust 命令。
+The frontend cannot directly read or write arbitrary files. It calls Rust commands through `src/bridge/ipc.ts`.
 
-## 主要目录
+## Main Directories
 
-| 路径 | 职责 |
+| Path | Responsibility |
 |---|---|
-| `src/bridge/` | 前后端 IPC 契约 |
-| `src/editor/` | Milkdown、ProseMirror、源码模式和编辑行为 |
-| `src/ui/` | 菜单、侧栏、编辑区、设置和对话框 |
-| `src/styles/` | 界面主题、文档主题和组件样式 |
-| `src-tauri/src/document/` | 文档模型、保存、标题和状态 |
-| `src-tauri/src/settings/` | 设置结构与迁移 |
-| `src-tauri/src/plugin/` | 插件发现、安装、加载和签名 |
-| `src-tauri/src/lua/` | Lua 沙箱与 `nota.*` API |
-| `src-tauri/src/commands/` | Tauri 命令入口 |
+| `src/bridge/` | Frontend-backend IPC contract |
+| `src/editor/` | Milkdown, ProseMirror, source mode, and editing behavior |
+| `src/ui/` | Menus, sidebar, editor area, settings, and dialogs |
+| `src/styles/` | UI themes, document themes, and component styles |
+| `src-tauri/src/document/` | Document model, saving, titles, and state |
+| `src-tauri/src/settings/` | Settings structure and migration |
+| `src-tauri/src/plugin/` | Plugin discovery, installation, loading, and signing |
+| `src-tauri/src/lua/` | Lua sandbox and `nota.*` API |
+| `src-tauri/src/commands/` | Tauri command entry points |
 
-## 一次修改从哪里开始
+## Where a Change Begins
 
-先判断问题属于哪一层：
+First determine which layer the problem belongs to:
 
-- 排版和编辑器交互：`src/editor/`
-- 界面布局与控件：`src/ui/`、`src/styles/`
-- 文件、系统调用和持久化：`src-tauri/src/`
-- 插件能力：`src-tauri/src/lua/api/`
+- Typesetting and editor interaction: `src/editor/`
+- UI layout and controls: `src/ui/`, `src/styles/`
+- Files, system calls, and persistence: `src-tauri/src/`
+- Plugin capabilities: `src-tauri/src/lua/api/`
 
-不要在前端重新实现宿主已有的路径、权限或文件逻辑。
+Do not reimplement path, permission, or file logic in the frontend that the host already provides.

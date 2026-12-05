@@ -1,6 +1,6 @@
-# 编写自己的拓展
+# Writing Your Own Extension
 
-Nota 拓展使用 Lua 5.4。一个拓展是一个目录，至少包含：
+Nota extensions use Lua 5.4. An extension is a directory containing at least:
 
 ```text
 hello/
@@ -8,21 +8,21 @@ hello/
 └── main.lua
 ```
 
-本教程按编程书的方式逐步推进：
+This tutorial progresses step by step in the style of a programming book:
 
-1. [第一个 Hello World](01-hello-world.md)
-2. [添加命令与菜单](02-command-and-menu.md)
-3. [绘制面板](03-panel.md)
-4. [读取文档、保存设置](04-document-and-settings.md)
-5. [多文件、测试与打包](05-packaging.md)
-6. [完整拓展示例：Field Notes](06-complete-demo.md)
+1. [The First Hello World](01-hello-world.md)
+2. [Adding Commands and Menus](02-command-and-menu.md)
+3. [Drawing a Panel](03-panel.md)
+4. [Reading Documents, Saving Settings](04-document-and-settings.md)
+5. [Multiple Files, Testing, and Packaging](05-packaging.md)
+6. [Complete Extension Example: Field Notes](06-complete-demo.md)
 
-完整 API 参考位于主仓库
-[`docs/13-lua-api.md`](https://github.com/Nota-MD/Nota/blob/main/docs/13-lua-api.md)。
+The complete API reference is located in the main repository at
+[`docs/13-lua-api.md`](https://github.com/Nota-MD/Nota/blob/main/docs/13-lua-api.md).
 
-## 安全模型
+## Security Model
 
-拓展不是无限制脚本。它只能使用清单 `capabilities` 中声明、并由宿主装配的 API。
+Extensions are not unrestricted scripts. They can only use the APIs declared in the manifest's `capabilities` and assembled by the host.
 
-例如没有声明 `network.http`，`nota.http` 就不存在；没有声明 `document.write`，
-`nota.document.set_text` 就不存在。
+For example, without declaring `network.http`, `nota.http` does not exist; without declaring `document.write`,
+`nota.document.set_text` does not exist.

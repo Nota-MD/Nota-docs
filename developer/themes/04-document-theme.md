@@ -1,21 +1,21 @@
-# 第一个文档主题
+# First Document Theme
 
-文档主题只作用于编辑区，不影响菜单、侧栏和按钮。
+A document theme only affects the editor area and does not affect the menu, sidebar, or buttons.
 
-## 1. 创建文件
+## 1. Create the File
 
-在文档主题目录创建：
+Create the following in the document theme directory:
 
 ```text
 paper/
 └── theme.css
 ```
 
-目录名 `paper` 就是主题 id。
+The directory name `paper` is the theme id.
 
-## 2. 最小主题
+## 2. Minimal Theme
 
-正文根可以使用 Typora 常见的 `#write`；Nota 会把它映射到编辑区正文根。
+The document root can use Typora's common `#write`; Nota maps it to the editor document root.
 
 ```css
 #write {
@@ -54,9 +54,9 @@ blockquote {
 }
 ```
 
-## 3. 标题层级
+## 3. Heading Levels
 
-主题可以定义：
+A theme can define:
 
 ```css
 --doc-h1-size
@@ -69,7 +69,7 @@ blockquote {
 --doc-h-line-height
 ```
 
-## 4. 代码块
+## 4. Code Blocks
 
 ```css
 pre,
@@ -84,7 +84,7 @@ pre {
 }
 ```
 
-代码块的颜色变量还包括：
+The color variables for code blocks also include:
 
 ```css
 --code-comment
@@ -96,25 +96,25 @@ pre {
 --code-tag
 ```
 
-## 5. 不碰界面
+## 5. Do Not Touch the UI
 
-文档主题不需要写 `[data-ui-style]`，也不应试图修改 `.sidebar`、`.menubar` 等外壳。
-Nota 会把主题选择器机械地限制在编辑区下，外壳规则不会成功泄漏。
+Document themes do not need to write `[data-ui-style]`, and should not attempt to modify the shell such as `.sidebar`, `.menubar`, etc.
+Nota mechanically restricts theme selectors to beneath the editor area, so shell rules will not successfully leak.
 
-## 6. 选区
+## 6. Selection
 
-文字选区和表格范围选区共用一套自适应色板。主题可以提供
-`--select-text-bg-color`、`--select-text-font-color` 和
-`--selection-outline`；不足的对比度会由 Nota 根据页面背景与 `--accent`
-自动补足，而不是统一覆盖成黑白。
+Text selection and table range selection share one adaptive color palette. A theme can provide
+`--select-text-bg-color`, `--select-text-font-color`, and
+`--selection-outline`; insufficient contrast will be automatically supplemented by Nota based on the page background and `--accent`,
+rather than being uniformly overridden to black and white.
 
-## 7. 深色配对
+## 7. Dark Pairing
 
-独立文档主题可以本身就是深色。准备同时用于浅色和深色的主题时，建议提供两个文件：
+A standalone document theme can itself be dark. When preparing a theme for both light and dark use, it is recommended to provide two files:
 
 ```text
 paper.css
 paper-dark.css
 ```
 
-让两套主题共用排版，只把颜色分开，更容易维护。
+Let the two themes share typography and separate only the colors; this is easier to maintain.

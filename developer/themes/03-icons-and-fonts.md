@@ -1,8 +1,8 @@
-# 图标与字体
+# Icons and Fonts
 
-主题资源使用相对 CSS 文件自身的路径。
+Theme resources use paths relative to the CSS file itself.
 
-## 目录示例
+## Directory Example
 
 ```text
 ui-styles/
@@ -12,11 +12,11 @@ ui-styles/
     └── interface-font.woff2
 ```
 
-`theme.css` 和资源都在同一个主题包内。相对路径不能逃出 `dusk/`。
+`theme.css` and the resources are all within the same theme package. Relative paths must not escape `dusk/`.
 
-## 替换图标
+## Replacing Icons
 
-图标由逻辑名映射：
+Icons are mapped by logical name:
 
 ```css
 @font-face {
@@ -30,11 +30,11 @@ ui-styles/
 }
 ```
 
-图标文件应为 SVG，使用单色路径。Nota 通过 `mask-image` 取形状，颜色来自当前文字色。
+Icon files should be SVG, using single-color paths. Nota takes the shape via `mask-image`, and the color comes from the current text color.
 
-## 图标命名
+## Icon Naming
 
-从组件使用的逻辑名映射，例如：
+Map from the logical names used by components, for example:
 
 ```text
 folio-close-symbolic
@@ -43,24 +43,24 @@ folio-insert-image-symbolic
 nota-spellcheck-symbolic
 ```
 
-变量格式固定：
+The variable format is fixed:
 
 ```css
---icon-<逻辑名>: url("./path.svg");
+--icon-<logical-name>: url("./path.svg");
 ```
 
-## 字体许可
+## Font Licensing
 
-随主题分发字体时，必须：
+When distributing fonts with a theme, you must:
 
-- 在主题目录内保留完整许可证
-- 保留修改说明和来源
-- 不使用禁止再分发的字体
-- 不把字体许可证混入 Nota 根 `LICENSE`
+- Keep the complete license within the theme directory
+- Keep modification notices and sources
+- Do not use fonts that prohibit redistribution
+- Do not mix font licenses into Nota's root `LICENSE`
 
-## 点阵字体
+## Bitmap Fonts
 
-点阵字体必须按原生像素尺寸使用。例如 16px 字体不要随意放大到 20px 再声称仍是点阵。
+Bitmap fonts must be used at their native pixel size. For example, do not arbitrarily scale a 16px font to 20px and still claim it is a bitmap font.
 
 ```css
 [data-ui-style="dusk"] {
@@ -70,7 +70,7 @@ nota-spellcheck-symbolic
 }
 ```
 
-## 资源内联
+## Resource Inlining
 
-Nota 在注入主题前会把相对图片、SVG 与字体转为内联数据。文件缺失时，只跳过对应资源，
-不会让整个应用崩溃。
+Before injecting a theme, Nota converts relative images, SVGs, and fonts into inline data. If a file is missing, only the corresponding resource is skipped,
+and the entire application will not crash.

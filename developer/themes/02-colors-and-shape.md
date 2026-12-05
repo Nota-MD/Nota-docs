@@ -1,10 +1,10 @@
-# 颜色与形状
+# Colors and Shape
 
-Nota 的主题变量分成形状和颜色两组。
+Nota's theme variables are divided into two groups: shape and color.
 
-## 形状变量
+## Shape Variables
 
-常见变量：
+Common variables:
 
 ```css
 [data-ui-style="dusk"] {
@@ -18,11 +18,11 @@ Nota 的主题变量分成形状和颜色两组。
 }
 ```
 
-未知变量会回落到 Nota 的 `:root` 默认值，所以只需声明要改的部分。
+Unknown variables fall back to Nota's `:root` defaults, so you only need to declare the parts you want to change.
 
-## 颜色变量
+## Color Variables
 
-每一档都应在浅色和深色下分别定义：
+Each tier should be defined separately for light and dark:
 
 ```css
 [data-ui-style="dusk"][data-ui-mode="light"] {
@@ -46,16 +46,16 @@ Nota 的主题变量分成形状和颜色两组。
 }
 ```
 
-## 文字对比度
+## Text Contrast
 
-正文与背景应至少达到 4.5:1。次要文字也不要低到无法阅读。
+Body text against the background should reach at least 4.5:1. Secondary text should also not be so low that it becomes unreadable.
 
-强调色上的文字颜色由 `--accent-fg` 指定。橙色、黄色和浅蓝通常需要深色文字；
-深蓝和深绿通常需要白色文字。
+The text color on the accent color is specified by `--accent-fg`. Orange, yellow, and light blue usually require dark text;
+dark blue and dark green usually require white text.
 
-## 组件规则
+## Component Rules
 
-变量无法表达的组件规则也可以写，但必须带主题 id：
+Component rules that cannot be expressed with variables can also be written, but must include the theme id:
 
 ```css
 [data-ui-style="dusk"] .sidebar {
@@ -67,11 +67,11 @@ Nota 的主题变量分成形状和颜色两组。
 }
 ```
 
-保持选择器短而稳定，不要依赖内部 DOM 顺序。
+Keep selectors short and stable; do not rely on internal DOM order.
 
-## 3D 按钮
+## 3D Buttons
 
-Nota 提供通用斜面变量：
+Nota provides generic bevel variables:
 
 ```css
 [data-ui-style="dusk"] {
@@ -80,4 +80,4 @@ Nota 提供通用斜面变量：
 }
 ```
 
-`--bevel` 用于凸起，`--bevel-sunken` 用于按下或持续开启的按钮。
+`--bevel` is used for raised elements, and `--bevel-sunken` is used for pressed or persistently active buttons.

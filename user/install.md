@@ -1,46 +1,46 @@
-# 安装 Nota
+# Install Nota
 
-## 下载
+## Download
 
-从 [GitHub Releases](https://github.com/Nota-MD/Nota/releases) 下载对应平台的安装包：
+Download the installer package for your platform from [GitHub Releases](https://github.com/Nota-MD/Nota/releases):
 
-- Linux：`.deb`、`.rpm` 或 `.AppImage`
-- Windows：`.exe` 安装程序
+- Linux: `.deb`, `.rpm`, or `.AppImage`
+- Windows: `.exe` installer
 
-官方安装包不包含拓展和官方主题，它们需要单独安装。
+The official installer packages do not include extensions and official themes; they must be installed separately.
 
 ## Linux
 
-Debian / Ubuntu 使用 `.deb`：
+For Debian / Ubuntu, use `.deb`:
 
 ```sh
-sudo apt install ./Nota_0.18.0-beta_amd64.deb
+sudo apt install ./Nota_0.20.0-unstable_amd64.deb
 ```
 
-AppImage 添加执行权限后运行：
+For AppImage, add execute permission and then run:
 
 ```sh
-chmod +x Nota_0.18.0-beta_amd64.AppImage
-./Nota_0.18.0-beta_amd64.AppImage
+chmod +x Nota_0.20.0-unstable_amd64.AppImage
+./Nota_0.20.0-unstable_amd64.AppImage
 ```
 
 ## Windows
 
-运行 `.exe` 安装程序。
+Run the `.exe` installer.
 
-当前 Beta 安装包未签名。Windows SmartScreen 可能显示安全提示；请确认下载地址来自
-`github.com/Nota-MD/Nota`，再按系统提供的正常方式继续。
+The current Beta installer is unsigned. Windows SmartScreen may display a security warning; please confirm that the download address comes from
+`github.com/Nota-MD/Nota`, then continue in the normal way provided by the system.
 
-Windows 支持尚属新增，当前测试范围有限。欢迎在
-[GitHub Issues](https://github.com/Nota-MD/Nota/issues) 提交问题、兼容性信息和建议。
+Windows support is still new, and the current testing scope is limited. You are welcome to submit issues, compatibility information, and suggestions at
+[GitHub Issues](https://github.com/Nota-MD/Nota/issues).
 
-## 第一次启动
+## First Launch
 
-启动后可以：
+After launching, you can:
 
-- 新建 Markdown 文档
-- 打开已有 `.md` 文件
-- 打开一个文件夹作为工作区
-- 从设置中安装词典、拓展和主题
+- Create a new Markdown document
+- Open an existing `.md` file
+- Open a folder as a workspace
+- Install dictionaries, extensions, and themes from settings
 
-如果界面没有按预期出现，请记录操作系统、安装包类型、Nota 版本和完整错误提示。
+If the interface does not appear as expected, please record the operating system, installer package type, Nota version, and the complete error message.
