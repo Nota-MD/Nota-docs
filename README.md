@@ -9,7 +9,7 @@ Current version baseline:
 
 | Item | Version |
 |---|---|
-| Nota | 0.20.0-unstable |
+| Nota | 0.20.1-unstable |
 | Lua extension API | v2.5 |
 
 ## User Documentation
@@ -42,7 +42,7 @@ which includes installable source code, Chinese translations, pure Lua tests, an
 | [Nota](https://github.com/Nota-MD/Nota) | Main program and core documentation |
 | [Nota-plugins](https://github.com/Nota-MD/Nota-plugins) | Official extensions |
 | [Nota-themes](https://github.com/Nota-MD/Nota-themes) | Official themes |
-| [Nota-public-relations](https://github.com/Nota-MD/Nota-public-relations) | Development stories and software philosophy |
+| [Nota-public-relations](https://github.com/Nota-MD/Nota-public-relations) | Software philosophy and development stories |
 | [nota-md.github.io](https://github.com/Nota-MD/nota-md.github.io) | Project website |
 
-> The current documentation corresponds to Nota 0.20.0-unstable.
+> The current documentation corresponds to Nota 0.20.1-unstable.
